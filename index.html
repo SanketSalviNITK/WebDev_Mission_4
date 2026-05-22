@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Sanket Salvi | Portfolio</title>
+    
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================
+           1. Variables & Base Styles
+           ========================================== */
+        :root {
+            /* Jungle Inspired Color Palette */
+            --bg-color: #0f1f14;
+            --bg-gradient: linear-gradient(135deg, #070e09 0%, #0f1f14 50%, #17301f 100%);
+            --primary-color: #1d4d2f;
+            --accent-color: #2f7a4a;
+            --highlight-color: #7dbb7d;
+            --highlight-glow: rgba(125, 187, 125, 0.25);
+            
+            /* Text Colors */
+            --text-main: #f0f5f2;
+            --text-muted: #a3b8ac;
+            --text-light: #ffffff;
+            
+            /* Glassmorphism Specs */
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-bg-hover: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-border-hover: rgba(125, 187, 125, 0.35);
+            --glass-shadow: rgba(0, 0, 0, 0.5);
+            
+            /* Animation & Layout */
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            --max-width: 1200px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Animated Jungle Blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -2;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: float 25s infinite alternate ease-in-out;
+        }
+        .blob-1 {
+            width: 450px;
+            height: 450px;
+            background: var(--highlight-color);
+            top: -10%;
+            left: -10%;
+        }
+        .blob-2 {
+            width: 550px;
+            height: 550px;
+            background: var(--accent-color);
+            bottom: -15%;
+            right: -10%;
+            animation-delay: -5s;
+            animation-duration: 30s;
+        }
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: #4e8054;
+            top: 40%;
+            left: 50%;
+            animation-delay: -10s;
+            animation-duration: 20s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(60px, -80px) scale(1.15); }
+            100% { transform: translate(-40px, 40px) scale(0.9); }
+        }
+
+        /* Reading Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: transparent;
+            z-index: 1001;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), var(--highlight-color));
+            width: 0%;
+            box-shadow: 0 0 8px var(--highlight-color);
+        }
+
+        /* Scroll Reveal Animation base classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================
+           2. Typography & Common Elements
+           ========================================== */
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--text-light) 0%, var(--highlight-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--highlight-color), transparent);
+            border-radius: 2px;
+        }
+
+        /* Glassmorphism Panel Base */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 var(--glass-shadow);
+            transition: var(--transition);
+        }
+
+        .glass-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 12px 40px 0 var(--highlight-glow);
+        }
+
+        /* Button Styling */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(47, 122, 74, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(125, 187, 125, 0.4);
+            background: linear-gradient(135deg, var(--highlight-color) 0%, var(--accent-color) 100%);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--highlight-color);
+            color: var(--text-light);
+        }
+
+        /* ==========================================
+           3. Header & Navigation (Jungle Glass)
+           ========================================== */
+        header {
+            position: fixed;
+            top: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: var(--max-width);
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: rgba(15, 31, 20, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 0.8rem 2rem;
+            background: rgba(10, 20, 13, 0.85);
+            border-color: var(--glass-border-hover);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--text-light) 30%, var(--highlight-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--text-light);
+            background: rgba(125, 187, 125, 0.1);
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .menu-btn span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--text-main);
+            margin: 5px 0;
+            transition: var(--transition);
+        }
+
+        .menu-btn.open span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .menu-btn.open span:nth-child(2) {
+            opacity: 0;
+        }
+        .menu-btn.open span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ==========================================
+           4. Hero / Welcome Section
+           ========================================== */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .hero-container {
+            width: 100%;
+            padding: 4rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-greeting {
+            color: var(--highlight-color);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            color: var(--text-light);
+        }
+
+        .hero-tagline {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            border-left: 3px solid var(--accent-color);
+            padding-left: 1.2rem;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Hero Graphic Element */
+        .hero-graphic-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-shape-glow {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, var(--accent-color), var(--highlight-color));
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            position: absolute;
+            z-index: -1;
+            opacity: 0.3;
+            filter: blur(20px);
+            animation: morphing 10s infinite alternate ease-in-out;
+        }
+
+        .hero-badge {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-radius: 50%;
+            width: 260px;
+            height: 260px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            animation: float-slow 6s infinite ease-in-out;
+        }
+
+        .hero-badge svg {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 1rem;
+            fill: var(--highlight-color);
+            filter: drop-shadow(0 0 8px var(--highlight-color));
+        }
+
+        .hero-badge-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .hero-badge-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            50% { border-radius: 50% 50% 30% 70% / 50% 60% 40% 60%; }
+            100% { border-radius: 60% 40% 60% 40% / 40% 50% 50% 60%; }
+        }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* ==========================================
+           5. About Me Section
+           ========================================== */
+        #about {
+            padding: 8rem 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+            align-items: stretch;
+        }
+
+        .about-card {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .about-text strong {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .info-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(125, 187, 125, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(125, 187, 125, 0.15);
+            flex-shrink: 0;
+        }
+
+        .info-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--highlight-color);
+        }
+
+        .info-detail h4 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--highlight-color);
+        }
+
+        .info-detail p {
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        /* Education Subcard */
+        .edu-card {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .edu-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .edu-header-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(47, 122, 74, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(125, 187, 125, 0.2);
+        }
+
+        .edu-header-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--highlight-color);
+        }
+
+        .edu-header-text h3 {
+            font-size: 1.4rem;
+            color: var(--text-light);
+        }
+
+        .edu-header-text p {
+            font-size: 0.85rem;
+            color: var(--highlight-color);
+            font-weight: 500;
+        }
+
+        .edu-timeline {
+            position: relative;
+            padding-left: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .edu-timeline::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            width: 2px;
+            height: calc(100% - 10px);
+            background: var(--glass-border);
+        }
+
+        .edu-timeline-item {
+            position: relative;
+        }
+
+        .edu-timeline-item::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: -29px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--highlight-color);
+            box-shadow: 0 0 8px var(--highlight-color);
+            border: 2px solid var(--bg-color);
+        }
+
+        .edu-degree {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .edu-inst {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .edu-year {
+            font-size: 0.8rem;
+            color: var(--highlight-color);
+            font-weight: 600;
+            margin-top: 0.2rem;
+        }
+
+        /* ==========================================
+           6. Projects Section
+           ========================================== */
+        #projects {
+            padding: 8rem 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .project-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-header-img {
+            height: 140px;
+            width: 100%;
+            background: linear-gradient(135deg, rgba(29, 77, 47, 0.4) 0%, rgba(47, 122, 74, 0.2) 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .project-header-img svg {
+            width: 50px;
+            height: 50px;
+            fill: var(--highlight-color);
+            opacity: 0.6;
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-header-img svg {
+            transform: scale(1.1) rotate(5deg);
+            opacity: 0.9;
+            filter: drop-shadow(0 0 10px var(--highlight-color));
+        }
+
+        .project-body {
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            gap: 1.2rem;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .project-card:hover .project-title {
+            color: var(--highlight-color);
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            background: rgba(125, 187, 125, 0.08);
+            border: 1px solid rgba(125, 187, 125, 0.15);
+            color: var(--highlight-color);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .project-link svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            transition: var(--transition);
+        }
+
+        .project-link:hover {
+            color: var(--highlight-color);
+        }
+
+        .project-link:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ==========================================
+           7. Skills Section
+           ========================================== */
+        #skills {
+            padding: 8rem 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .skills-category {
+            padding: 3rem;
+        }
+
+        .skills-category h3 {
+            font-size: 1.6rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-left: 4px solid var(--highlight-color);
+            padding-left: 0.8rem;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.8rem 1.4rem;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-main);
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .skill-badge svg {
+            width: 18px;
+            height: 18px;
+            fill: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-4px);
+            background: rgba(125, 187, 125, 0.08);
+            border-color: var(--highlight-color);
+            color: var(--text-light);
+            box-shadow: 0 4px 15px rgba(125, 187, 125, 0.15);
+        }
+
+        .skill-badge:hover svg {
+            fill: var(--highlight-color);
+            transform: scale(1.1);
+        }
+
+        /* ==========================================
+           8. Additional Section: Experience & Contact
+           ========================================== */
+        #experience {
+            padding: 8rem 2rem 4rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .exp-container {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 3rem;
+        }
+
+        .exp-card {
+            padding: 3rem;
+        }
+
+        .exp-card h3 {
+            font-size: 1.6rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .exp-item {
+            margin-bottom: 2rem;
+        }
+
+        .exp-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .exp-role-duration {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+
+        .exp-role {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .exp-duration {
+            font-size: 0.85rem;
+            color: var(--highlight-color);
+            font-weight: 600;
+        }
+
+        .exp-comp {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+        }
+
+        .exp-resp {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            padding-left: 1.2rem;
+            border-left: 2px solid var(--accent-color);
+        }
+
+        .cert-card {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .cert-card h3 {
+            font-size: 1.6rem;
+            color: var(--text-light);
+            border-bottom: 1px solid var(--glass-border);
+            padding-bottom: 1rem;
+        }
+
+        .cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cert-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(47, 122, 74, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(125, 187, 125, 0.2);
+            flex-shrink: 0;
+        }
+
+        .cert-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--highlight-color);
+        }
+
+        .cert-info h4 {
+            font-size: 1.05rem;
+            color: var(--text-light);
+        }
+
+        .cert-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .cert-year {
+            font-size: 0.8rem;
+            color: var(--highlight-color);
+            font-weight: 600;
+        }
+
+        /* Footer Section */
+        footer {
+            padding: 4rem 2rem;
+            background: rgba(7, 14, 9, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+            margin-top: 6rem;
+        }
+
+        .footer-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-light) 30%, var(--highlight-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--highlight-color);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            color: var(--text-main);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .social-link:hover {
+            transform: translateY(-4px);
+            background: rgba(125, 187, 125, 0.1);
+            border-color: var(--highlight-color);
+            color: var(--text-light);
+            box-shadow: 0 0 15px var(--highlight-glow);
+        }
+
+        .footer-copy {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 1rem;
+        }
+
+        /* ==========================================
+           9. Responsive Styling
+           ========================================== */
+        @media (max-width: 992px) {
+            .navbar {
+                border-radius: 30px;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+                padding: 2rem;
+            }
+
+            .hero-tagline {
+                border-left: none;
+                border-top: 3px solid var(--accent-color);
+                padding-left: 0;
+                padding-top: 1.2rem;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .exp-container {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 31, 20, 0.95);
+                backdrop-filter: blur(20px);
+                -webkit-backdrop-filter: blur(20px);
+                padding: 2rem;
+                border-radius: 20px;
+                border: 1px solid var(--glass-border);
+                margin-top: 10px;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-card, .edu-card, .skills-category, .exp-card, .cert-card {
+                padding: 2rem;
+            }
+
+            .info-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==========================================
+           9. Chatbot Section
+           ========================================== */
+        #chatbot {
+            padding: 8rem 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+        }
+
+        .chatbot-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .chatbot-card {
+            width: 100%;
+            max-width: 600px;
+            height: 480px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .chat-header {
+            padding: 1.2rem 2rem;
+            background: rgba(29, 77, 47, 0.2);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .chat-status-indicator {
+            width: 10px;
+            height: 10px;
+            background-color: var(--highlight-color);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--highlight-color);
+            animation: pulse-glow 2s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(125, 187, 125, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(125, 187, 125, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(125, 187, 125, 0); }
+        }
+
+        .chat-bot-name {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .chat-bot-tag {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-left: auto;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 0.9rem 1.2rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            animation: fade-in-up 0.3s ease;
+        }
+
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bot-msg {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .user-msg {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            color: var(--text-light);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .chat-input-area {
+            padding: 1rem 1.5rem;
+            background: rgba(29, 77, 47, 0.15);
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 0.8rem 1.5rem;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 0.95rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .chat-input-area input:focus {
+            border-color: var(--highlight-color);
+            box-shadow: 0 0 10px var(--highlight-glow);
+        }
+
+        .chat-send-btn {
+            background: var(--highlight-color);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 10px rgba(125, 187, 125, 0.3);
+        }
+
+        .chat-send-btn:hover {
+            transform: scale(1.05);
+            background: var(--text-light);
+        }
+
+        .chat-send-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: #0c1a10;
+            transform: translateX(1px);
+        }
+
+        /* 3D Chatbot Panel styling */
+        .chatbot-3d-card {
+            width: 100%;
+            max-width: 600px;
+            height: 480px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        #chatbot-3d-canvas-container {
+            width: 100%;
+            flex: 1;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(47, 122, 74, 0.18) 0%, transparent 70%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        #chatbot-3d-canvas-container canvas {
+            display: block;
+            outline: none;
+        }
+
+        /* Desktop side-by-side panels */
+        @media (min-width: 1024px) {
+            .chatbot-container {
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 3rem;
+            }
+            .chatbot-card {
+                margin-left: 0;
+                flex: 1;
+                max-width: 550px;
+            }
+            .chatbot-3d-card {
+                flex: 1;
+                max-width: 550px;
+            }
+        }
+
+        /* 3D Chatbot Controls Overlay */
+        .chatbot-controls-overlay {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.6rem 1.2rem;
+            background: rgba(15, 31, 20, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            pointer-events: auto;
+            transition: var(--transition);
+            max-width: 95%;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .chatbot-controls-overlay:hover {
+            border-color: rgba(125, 187, 125, 0.3);
+            box-shadow: 0 8px 32px 0 var(--highlight-glow);
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-light);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .control-btn:hover {
+            background: rgba(125, 187, 125, 0.2);
+            border-color: var(--highlight-color);
+            color: var(--highlight-color);
+            transform: scale(1.1);
+        }
+
+        .control-btn.active {
+            background: var(--highlight-color);
+            color: #0c1a10;
+            border-color: var(--highlight-color);
+            box-shadow: 0 0 8px var(--highlight-color);
+        }
+
+        .control-btn.active svg {
+            fill: #0c1a10;
+        }
+
+        .control-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            transition: fill 0.3s;
+        }
+
+        /* Color Picker styles */
+        .color-picker-container {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 0.5rem;
+            border-left: 1px solid var(--glass-border);
+            padding-left: 0.8rem;
+        }
+
+        .color-picker-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .color-swatches {
+            display: flex;
+            gap: 0.4rem;
+        }
+
+        .color-swatch {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: var(--transition);
+        }
+
+        .color-swatch:hover {
+            transform: scale(1.2);
+        }
+
+        .color-swatch.active {
+            border-color: var(--text-light);
+            box-shadow: 0 0 8px currentColor;
+        }
+
+        .swatch-green {
+            background-color: #2ecc71;
+            color: #2ecc71;
+        }
+
+        .swatch-cyan {
+            background-color: #00e5ff;
+            color: #00e5ff;
+        }
+
+        .swatch-purple {
+            background-color: #d500f9;
+            color: #d500f9;
+        }
+
+        .swatch-sunset {
+            background-color: #ff6d00;
+            color: #ff6d00;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Animated Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Reading Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <!-- 3. Header & Navigation -->
+    <header>
+        <nav class="navbar" id="navbar">
+            <a href="#" class="nav-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="var(--highlight-color)" style="margin-right: 5px; filter: drop-shadow(0 0 4px var(--highlight-color));">
+                    <path d="M12 2L2 22h20L12 2zm0 3.99L19.53 19H4.47L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z"/>
+                </svg>
+                Dr. Sanket Salvi
+            </a>
+            
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#chatbot">Chatbot</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 1. Hero / Header Section -->
+    <section id="hero">
+        <div class="hero-container glass-card reveal active">
+            <div class="hero-text">
+                <span class="hero-greeting">Welcome to My Portfolio</span>
+                <h1 class="hero-title">Dr. Sanket Salvi</h1>
+                <p class="hero-tagline">
+                    Assistant Professor of Computer Science & Engineering<br>
+                    <span style="font-size: 1.1rem; color: var(--text-muted);">Creative Developer & Web Enthusiast. Building immersive digital experiences, bridging hardware, software, and intelligence.</span>
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary">
+                        View Projects
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:sanket.salvi.cse@gmail.com" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+            
+            <div class="hero-graphic-container">
+                <div class="hero-shape-glow"></div>
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L4.75 12.6 12 16.5l7.25-3.9L12 16.5z"/>
+                    </svg>
+                    <span class="hero-badge-title">Ph.D.</span>
+                    <span class="hero-badge-sub">CSE Specialist</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Me Section -->
+    <section id="about">
+        <h2 class="section-title">About Me</h2>
+        
+        <div class="about-grid">
+            <div class="glass-card about-card reveal">
+                <p class="about-text">
+                    I am an <strong>Assistant Professor of Computer Science and Engineering</strong> with over 5 years of dedicated experience in advanced teaching and innovative research. With a profound foundation in computer science core principles, my work focuses on building smart hardware-software ecosystems. 
+                    <br><br>
+                    I am particularly passionate about <strong>Web Development, Internet of Things (IoT), and Machine Learning</strong>. I actively strive to bridge the gap between academic research and commercial software solutions, preparing the next generation of engineers for modern-day digital engineering.
+                </p>
+                
+                <ul class="info-list">
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        </div>
+                        <div class="info-detail">
+                            <h4>Location</h4>
+                            <p>Mumbai, MH, India</p>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        </div>
+                        <div class="info-detail">
+                            <h4>Email</h4>
+                            <p>sanket.salvi.cse@gmail.com</p>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        </div>
+                        <div class="info-detail">
+                            <h4>Phone</h4>
+                            <p>+91 9876543210</p>
+                        </div>
+                    </li>
+                    <li class="info-item">
+                        <div class="info-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                        </div>
+                        <div class="info-detail">
+                            <h4>Specialty</h4>
+                            <p>IoT & Machine Learning</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="glass-card edu-card reveal">
+                <div class="edu-header">
+                    <div class="edu-header-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5L4.75 12.6 12 16.5l7.25-3.9L12 16.5z"/>
+                        </svg>
+                    </div>
+                    <div class="edu-header-text">
+                        <h3>Education</h3>
+                        <p>Academic Credentials</p>
+                    </div>
+                </div>
+                
+                <div class="edu-timeline">
+                    <div class="edu-timeline-item">
+                        <div class="edu-degree">Bachelor of Engineering in CSE</div>
+                        <div class="edu-inst">National Institute of Technology, Tiruchirappalli (NIT Trichy)</div>
+                        <div class="edu-year">2011 – 2015</div>
+                        <div class="edu-year" style="color: var(--highlight-color); margin-top: 0.1rem;">CGPA: 9.0 / 10</div>
+                    </div>
+                    
+                    <div class="edu-timeline-item">
+                        <div class="edu-degree">Ph.D. in Computer Science & Engineering</div>
+                        <div class="edu-inst">Advanced IoT and Visible Light Systems Focus</div>
+                        <div class="edu-year">Doctorate Level Research</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Projects</h2>
+        
+        <div class="projects-grid">
+            <!-- Project 1: LiFiPrototype -->
+            <div class="glass-card project-card reveal">
+                <div class="project-header-img">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2.2C6.6 2.2 2.2 6.6 2.2 12S6.6 21.8 12 21.8s9.8-4.4 9.8-9.8S17.4 2.2 12 2.2zm1 15.6h-2V13h2v4.8zm0-6.8h-2V9h2v2zM12 1a11 11 0 0 0-11 11 11 11 0 0 0 11 11 11 11 0 0 0 11-11A11 11 0 0 0 12 1z"/>
+                    </svg>
+                </div>
+                <div class="project-body">
+                    <h3 class="project-title">LiFiPrototype</h3>
+                    <p class="project-desc">A hybrid optical camera communication (OCC) system utilizing LED transmitters and smartphone cameras. Designed to transmit data wirelessly via visible light spectrum frequencies as a highly secure alternative to RF communication.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Arduino C++</span>
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">VLC</span>
+                    </div>
+                    <a href="https://github.com/SanketSalviNITK/LiFiPrototype" target="_blank" class="project-link">
+                        View Repository
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 2: Beacon_ARIA -->
+            <div class="glass-card project-card reveal">
+                <div class="project-header-img">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12 20 8.69zm-8 9.31c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+                    </svg>
+                </div>
+                <div class="project-body">
+                    <h3 class="project-title">Beacon_ARIA</h3>
+                    <p class="project-desc">An open-source, gamified educational library tailored for ESP8266/ESP32 platforms. Enables teachers and students to interact with embedded electronics through real-time communication modules and active quests.</p>
+                    <div class="project-tags">
+                        <span class="tag">ESP8266/ESP32</span>
+                        <span class="tag">WebSockets</span>
+                        <span class="tag">JSON</span>
+                        <span class="tag">C++</span>
+                    </div>
+                    <a href="https://github.com/SanketSalviNITK/Beacon_ARIA" target="_blank" class="project-link">
+                        View Repository
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 3: ClassScan -->
+            <div class="glass-card project-card reveal">
+                <div class="project-header-img">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                    </svg>
+                </div>
+                <div class="project-body">
+                    <h3 class="project-title">ClassScan</h3>
+                    <p class="project-desc">A smart, hardware-integrated attendance tracking solution. Uses high-fidelity face recognition algorithms and 3D geometric face contour mapping to seamlessly mark classroom attendance in real-time.</p>
+                    <div class="project-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">OpenCV</span>
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">Raspberry Pi</span>
+                    </div>
+                    <a href="https://github.com/SanketSalviNITK/ClassScan" target="_blank" class="project-link">
+                        View Repository
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Skills</h2>
+        
+        <div class="skills-container">
+            <!-- Technical Skills -->
+            <div class="glass-card skills-category reveal">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.3C.5 6.7.9 9.8 2.9 11.8c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.1z"/>
+                    </svg>
+                    Technical Domain
+                </h3>
+                <div class="skills-list">
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        HTML5 & CSS3
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        JavaScript (ES6+)
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        React.js & Node.js
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Python Programming
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Machine Learning (TF/PyTorch)
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Internet of Things (IoT)
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Visible Light Communication (VLC)
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Git & SQL
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Soft Skills -->
+            <div class="glass-card skills-category reveal">
+                <h3>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                    </svg>
+                    Pedagogical & Collaborative
+                </h3>
+                <div class="skills-list">
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Classroom Instruction
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Academic Research
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Student Mentorship
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Team Collaboration
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Curriculum Development
+                    </span>
+                    <span class="skill-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                        Technical Writing
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Experience & Additional Section -->
+    <section id="experience">
+        <div class="exp-container">
+            <!-- Work Experience -->
+            <div class="glass-card exp-card reveal">
+                <h3>Work Experience</h3>
+                
+                <div class="exp-item">
+                    <div class="exp-role-duration">
+                        <span class="exp-role">Assistant Professor (CSE Department)</span>
+                        <span class="exp-duration">2019 – Present</span>
+                    </div>
+                    <div class="exp-comp">Nitte Meenakshi Institute of Technology (NMIT)</div>
+                    <p class="exp-resp">
+                        Instruction of fundamental and advanced computational sciences, with direct focus on Web Technologies, Advanced Computer Networks, and Machine Learning. Active mentorship of student startup incubation, coordination of engineering workshops, and leadership in syllabus modernization committees.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Certifications -->
+            <div class="glass-card cert-card reveal">
+                <h3>Certifications</h3>
+                
+                <div class="cert-list">
+                    <div class="cert-item">
+                        <div class="cert-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                            </svg>
+                        </div>
+                        <div class="cert-info">
+                            <h4>Full Stack Web Development Specialization</h4>
+                            <p>Coursera / HKUST • <span class="cert-year">2021</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <div class="cert-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/>
+                            </svg>
+                        </div>
+                        <div class="cert-info">
+                            <h4>Deep Learning Specialization</h4>
+                            <p>DeepLearning.AI • <span class="cert-year">2022</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. AI Chatbot Section -->
+    <section id="chatbot">
+        <div style="text-align: center; margin-bottom: 3.5rem;">
+            <span class="hero-greeting">Interactive Showcase</span>
+            <h2 class="section-title" style="margin-bottom: 0;">AI Chatbot Assistant</h2>
+        </div>
+        <div class="chatbot-container reveal">
+            <!-- Left Panel: 3D Chatbot Model Render Box -->
+            <div class="glass-card chatbot-3d-card">
+                <div class="chat-header">
+                    <div class="chat-status-indicator"></div>
+                    <span class="chat-bot-name">3D Assistant Bot</span>
+                    <span class="chat-bot-tag">Interactive</span>
+                </div>
+                <div id="chatbot-3d-canvas-container">
+                    <!-- Glassmorphic control overlay -->
+                    <div class="chatbot-controls-overlay">
+                        <button id="btn-rotate" class="control-btn active" title="Toggle Auto-Rotation">
+                            <svg viewBox="0 0 24 24"><path id="rotate-icon-path" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+                        </button>
+                        <button id="btn-zoom-in" class="control-btn" title="Zoom In">
+                            <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        </button>
+                        <button id="btn-zoom-out" class="control-btn" title="Zoom Out">
+                            <svg viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></svg>
+                        </button>
+                        <button id="btn-reset" class="control-btn" title="Reset View">
+                            <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                        </button>
+                        
+                        <!-- Theme Colors -->
+                        <div class="color-picker-container">
+                            <span class="color-picker-label">Neon:</span>
+                            <div class="color-swatches">
+                                <div class="color-swatch swatch-green active" data-color="green" title="Jungle Green"></div>
+                                <div class="color-swatch swatch-cyan" data-color="cyan" title="Cyber Cyan"></div>
+                                <div class="color-swatch swatch-purple" data-color="purple" title="Electric Purple"></div>
+                                <div class="color-swatch swatch-sunset" data-color="sunset" title="Sunset Gold"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Panel: Chat log and input form -->
+            <div class="glass-card chatbot-card">
+                <div class="chat-header">
+                    <div class="chat-status-indicator"></div>
+                    <span class="chat-bot-name">Sanket's Copilot</span>
+                    <span class="chat-bot-tag">Online</span>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="chat-msg bot-msg">
+                        <p>Hi! I am Dr. Sanket Salvi's interactive AI assistant. Ask me anything about my academic papers, teaching, skills, achievements, or hobbies!</p>
+                    </div>
+                </div>
+                <form class="chat-input-area" id="chatForm">
+                    <input type="text" id="chatInput" placeholder="Ask about research, education, contact..." required autocomplete="off">
+                    <button type="submit" class="chat-send-btn" aria-label="Send Message">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-logo">Dr. Sanket Salvi</div>
+            
+            <ul class="footer-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#chatbot">Chatbot</a></li>
+            </ul>
+            
+            <div class="footer-socials">
+                <a href="https://github.com/SanketSalviNITK" target="_blank" class="social-link" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+                    </svg>
+                </a>
+                <a href="https://linkedin.com/in/drsanketsalvi" target="_blank" class="social-link" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                    </svg>
+                </a>
+                <a href="mailto:sanket.salvi.cse@gmail.com" class="social-link" aria-label="Email">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+            </div>
+            
+            <p class="footer-copy">&copy; 2026 Dr. Sanket Salvi. All rights reserved. Handcrafted using premium Glassmorphism & Jungle Aesthetics.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic & Page Controls -->
+    <script>
+        // Toggle mobile navigation menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        menuBtn.addEventListener('click', () => {
+            menuBtn.classList.toggle('open');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close menu on click of nav items
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menuBtn.classList.remove('open');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Reading Progress Indicator & Scroll Styles
+        const progressBar = document.getElementById('progressBar');
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            // Update Progress Bar
+            const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolledPercentage = (winScroll / height) * 100;
+            progressBar.style.width = scrolledPercentage + '%';
+
+            // Navbar Scrolled Effect
+            if (winScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Scroll Spy logic to active nav menu links
+            const scrollPos = window.scrollY + 200;
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                if (scrollPos >= section.offsetTop && scrollPos < (section.offsetTop + section.offsetHeight)) {
+                    const currentId = section.getAttribute('id');
+                    links.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${currentId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+
+        // Scroll Reveal Triggers
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Run once on load to show elements already in view
+        revealOnScroll();
+
+        // ==========================================
+        // Interactive AI Chatbot Logic
+        // ==========================================
+        const chatForm = document.getElementById('chatForm');
+        const chatInput = document.getElementById('chatInput');
+        const chatMessages = document.getElementById('chatMessages');
+
+        const botReplies = (input) => {
+            const cleanInput = input.toLowerCase().trim();
+            
+            if (cleanInput.includes('hi') || cleanInput.includes('hello') || cleanInput.includes('hey') || cleanInput.includes('greetings')) {
+                return "Hello! How can I help you today? You can ask me about my education, projects, teaching experience, technical skills, achievements, or hobbies.";
+            }
+            if (cleanInput.includes('education') || cleanInput.includes('degree') || cleanInput.includes('college') || cleanInput.includes('university') || cleanInput.includes('study') || cleanInput.includes('bachelor') || cleanInput.includes('nit') || cleanInput.includes('qualification')) {
+                return "Dr. Sanket Salvi holds a Bachelor of Engineering in Computer Science and Engineering from the prestigious <strong>National Institute of Technology, Tiruchirappalli</strong> (NIT Trichy, 2011–2015) with an outstanding CGPA of 9/10.";
+            }
+            if (cleanInput.includes('project') || cleanInput.includes('lifi') || cleanInput.includes('beacon') || cleanInput.includes('aria') || cleanInput.includes('optical') || cleanInput.includes('work')) {
+                return "Dr. Salvi has spearheaded pioneering projects:<br><br>1. <strong>LiFiPrototype</strong>: A hybrid optical camera communication system utilizing LED transmitters and smartphone cameras (Python, OpenCV, Arduino C++).<br>2. <strong>Beacon_ARIA</strong>: An open-source, gamified IoT workshop library for ESP8266/ESP32 platforms to teach microcontrollers.";
+            }
+            if (cleanInput.includes('experience') || cleanInput.includes('job') || cleanInput.includes('teach') || cleanInput.includes('professor') || cleanInput.includes('nmit') || cleanInput.includes('current')) {
+                return "Dr. Salvi is currently an <strong>Assistant Professor</strong> in the Computer Science and Engineering Department at <strong>Nitte Meenakshi Institute of Technology (NMIT)</strong> since 2019. He has 5 years of rich experience in classroom instruction, curriculum development, and technical research.";
+            }
+            if (cleanInput.includes('contact') || cleanInput.includes('email') || cleanInput.includes('phone') || cleanInput.includes('linkedin') || cleanInput.includes('github') || cleanInput.includes('reach') || cleanInput.includes('address') || cleanInput.includes('location')) {
+                return "You can contact Dr. Salvi via:<br><br>📧 <strong>Email</strong>: <a href='mailto:sanket.salvi.cse@gmail.com' style='color: var(--highlight-color); text-decoration: underline; font-weight: 500;'>sanket.salvi.cse@gmail.com</a><br>📱 <strong>Phone</strong>: +91 98765 43210<br>🔗 <strong>LinkedIn</strong>: <a href='https://linkedin.com/in/drsanketsalvi' target='_blank' style='color: var(--highlight-color); text-decoration: underline; font-weight: 500;'>linkedin.com/in/drsanketsalvi</a><br>💻 <strong>GitHub</strong>: <a href='https://github.com/SanketSalviNITK' target='_blank' style='color: var(--highlight-color); text-decoration: underline; font-weight: 500;'>github.com/SanketSalviNITK</a>";
+            }
+            if (cleanInput.includes('skill') || cleanInput.includes('technologies') || cleanInput.includes('know') || cleanInput.includes('python') || cleanInput.includes('javascript') || cleanInput.includes('react') || cleanInput.includes('code') || cleanInput.includes('coding')) {
+                return "Dr. Salvi is highly proficient in:<br><br>• <strong>Languages/Frameworks</strong>: HTML5, CSS3, JavaScript (ES6+), React.js, Node.js, Python, C/C++, Embedded C.<br>• <strong>Specialized Fields</strong>: Machine Learning (TensorFlow, PyTorch), IoT, Visible Light Communication (VLC).";
+            }
+            if (cleanInput.includes('hobby') || cleanInput.includes('hobbies') || cleanInput.includes('interest') || cleanInput.includes('free time') || cleanInput.includes('chess') || cleanInput.includes('hiking') || cleanInput.includes('photography')) {
+                return "In his free time, Dr. Salvi enjoys <strong>IoT & Embedded Robotics Prototyping</strong>, <strong>Technical Blogging</strong>, <strong>Hiking and Nature Photography</strong>, and playing <strong>Chess</strong>!";
+            }
+            if (cleanInput.includes('award') || cleanInput.includes('achievement') || cleanInput.includes('best paper') || cleanInput.includes('grant') || cleanInput.includes('grants')) {
+                return "Dr. Salvi's achievements include:<br><br>• <strong>Best Research Paper Award</strong> at the International Conference on Smart Systems and Technologies for research on VLC.<br>• <strong>Outstanding Faculty Mentor</strong> award at NMIT.<br>• Successfully securing external research grants for smart campus IoT prototyping.";
+            }
+
+            return "That's an interesting question! While I don't have a specific answer for that, you can ask me about Dr. Sanket Salvi's <strong>education</strong>, <strong>research projects</strong>, <strong>teaching experience</strong>, <strong>technical skills</strong>, or <strong>contact info</strong>!";
+        };
+
+        const addMessage = (text, isUser = false) => {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-msg ${isUser ? 'user-msg' : 'bot-msg'}`;
+            messageDiv.innerHTML = `<p>${text}</p>`;
+            chatMessages.appendChild(messageDiv);
+            
+            // Auto scroll to bottom
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        };
+
+        chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const messageText = chatInput.value;
+            if (!messageText.trim()) return;
+
+            // Add user message
+            addMessage(messageText, true);
+            chatInput.value = '';
+
+            // Simulate typing and reply after 400ms
+            setTimeout(() => {
+                const reply = botReplies(messageText);
+                addMessage(reply, false);
+            }, 400);
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="bg.js"></script>
+</body>
+</html>
